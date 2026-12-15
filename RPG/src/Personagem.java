@@ -1,10 +1,11 @@
 public class Personagem {
 
-    // Atributos (privados)
+    // Atributos private: dados comuns a todos os personagens
     private String nome;
     private int nivel, vida, vidaInicial, defesa;
     private boolean congelado;
 
+    // Métodos
     // Construtor
     public Personagem(String nome, int nivel, int vidaInicial, int defesa) {
         this.nome = nome;
@@ -46,10 +47,9 @@ public class Personagem {
     }
 
     public int calcularDano() {
-      return 0; 
+        return 0;
     }
 
-    // Métodos
     // Aplica o dano descontando a defesa
     public void receberDano(int dano) {
         

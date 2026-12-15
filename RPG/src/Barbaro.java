@@ -1,5 +1,6 @@
 public class Barbaro extends Personagem {
 
+   // Atributo próprio do bárbaro
    private int furia;
    
    // Vida inicial (nivel, 70 + nivel * 10) e defesa (4) são atributos fixos da classe guerreiro

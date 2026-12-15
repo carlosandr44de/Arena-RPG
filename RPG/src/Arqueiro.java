@@ -1,6 +1,6 @@
 public class Arqueiro extends Personagem {
 
-    // Atributo específico do arqueiro
+    // Atributo próprio do arqueiro
     private int precisao;
 
     // Vida inicial (50 + nivel * 10) e defesa (6) são fixas da classe Arqueiro 

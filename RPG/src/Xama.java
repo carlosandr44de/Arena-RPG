@@ -1,5 +1,6 @@
 public class Xama extends Personagem {
 
+    // Atributo próprio do xamã
     private int espirito;
 
     public Xama(String nome, int nivel, int espirito) {

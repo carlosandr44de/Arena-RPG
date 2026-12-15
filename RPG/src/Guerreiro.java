@@ -1,5 +1,6 @@
 public class Guerreiro extends Personagem {
 
+   // Atributo próprio do guerreiro
    private int forca;
 
    // Vida inicial (60 + nivel * 10) e defesa (8) são fixas da classe guerreiro

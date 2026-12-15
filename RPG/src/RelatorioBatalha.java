@@ -12,7 +12,7 @@ public class RelatorioBatalha {
         int guerreirosDerrotados = 0;
         int magosDerrotados = 0;
         int arqueirosDerrotados = 0;
-	int xamasDerrotados = 0;
+	    int xamasDerrotados = 0;
 
         System.out.println("===== RELATORIO DA BATALHA =====");
 
