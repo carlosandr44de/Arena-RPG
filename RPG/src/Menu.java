@@ -32,9 +32,8 @@ public class Menu {
                     System.out.println("====== CADASTRO DE PERSONAGEM ======");
                     System.out.println("Escolha uma classe:");
                     System.out.println("1 - Guerreiro");
-                    System.out.println("2 - Mago");
-                    System.out.println("3 - Arqueiro");
-                    System.out.println("4 - Bárbaro");
+                    System.out.println("2 - Arqueiro");
+                    System.out.println("3 - Bárbaro");
 
                     int classe = entrada.nextInt();
                     entrada.nextLine();
@@ -71,25 +70,12 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Guerreiro(nome, nivel, forca);
+                            novo = new Guerreiro("Gust", 5, 8);
                             break;
 
-                        // Mago
-                        case 2:
-
-                            System.out.print("Poder mágico (1 a 10): ");
-                            int poderMagico = entrada.nextInt();
-
-                            if (poderMagico < 1 || poderMagico > 10) {
-                                System.out.println("Atributo inválido.");
-                                break;
-                            }
-
-                            novo = new Mago(nome, nivel, poderMagico);
-                            break;
 
                         // Arqueiro
-                        case 3:
+                        case 2:
 
                             System.out.print("Precisão (1 a 10): ");
                             int precisao = entrada.nextInt();
@@ -99,11 +85,11 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Arqueiro(nome, nivel, precisao);
+                            novo = new Arqueiro("Barbere", 9, 7);
                             break;
 
                         // Bárbaro
-                        case 4:
+                        case 3:
 
                             System.out.print("Fúria (1 a 10): ");
                             int furia = entrada.nextInt();
@@ -113,7 +99,7 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Barbaro(nome, nivel, furia);
+                            novo = new Barbaro("Jonick", 6, 10);
                             break;
 
                         default:
@@ -142,8 +128,7 @@ public class Menu {
 
                     if (posicao != -1) {
                         System.out.println("Personagem encontrado!");
-
-                        arena.buscar(nome);
+                        System.out.println(arena.getPersonagem(posicao));
                     } else {
                         System.out.println("Personagem não encontrado!");
                     }
