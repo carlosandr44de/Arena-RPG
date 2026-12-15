@@ -70,9 +70,8 @@ public class Personagem {
     @Override
     public String toString() {
          return "Nome: " + nome +
-               " | Nível: " + nivel +
+               " | Nível " + nivel +
                " | Vida: " + vida + "/" + vidaInicial +
-               " | Defesa: " + defesa +
-               (congelado ? " | [CONGELADO]" : "");
+               " | Defesa: " + defesa;
     }
 }
