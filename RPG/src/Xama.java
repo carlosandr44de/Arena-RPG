@@ -1,0 +1,35 @@
+public class Xama extends Personagem {
+
+    private int espirito;
+
+    public Xama(String nome, int nivel, int espirito) {
+        super(nome, nivel, 70 + nivel * 10, 6);
+        this.espirito = espirito;
+    }
+
+    @Override
+    public int calcularDano() {
+        return getNivel() * 2 + espirito * 3;
+    }
+
+    public void congelarInimigo(Personagem alvo) {
+
+        if (alvo == null || alvo == this) {
+            System.out.println("Alvo inválido!");
+            return;
+        }
+
+        alvo.congelar();
+
+        System.out.println(alvo.getNome() + "Fica frio aí!");
+    }
+
+    @Override
+    public String toString() {
+
+        return "Xama | " + super.toString()
+                + " | Espírito: " + espirito;
+    }
+}
+
+
