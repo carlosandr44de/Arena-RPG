@@ -18,6 +18,10 @@ public class Arena {
         return -1;
     }
 
+    public Personagem getPersonagem(int posicao) {
+    return lugares[posicao];
+}
+
     // Criação de personagem
     public void cadastrar(Personagem personagem) {
 
@@ -38,11 +42,10 @@ public class Arena {
 
     // Faz uma impressão do vetor "lugares[]"
     public void listar() {
-        for (int i = 0; i < lugares.length; i++) {
-            // se "lugares[i]" diferente de "vazio"
-            if (lugares[i] != null) {
-                // imprime o índice do vetor (personagem)
-                System.out.println("Lugar " + (i + 1) + " | " + lugares[i]);
+        //for (int i = 0; i < lugares.length; i++) {
+        for (Personagem p : lugares) {
+            if (p != null) {
+                System.out.println(p);
             }
         }
     }
