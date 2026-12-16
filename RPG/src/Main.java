@@ -3,7 +3,8 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        
+
+        //tem que incluir o mago
   
     Scanner entrada = new Scanner(System.in);
     Arena arena = new Arena();
