@@ -24,8 +24,6 @@ public class Guerreiro extends Personagem {
 
    @Override
    public String toString() { 
-      return "Guerreiro | " + 
-      super.toString() +
-      " | Força: " + forca;
+      return "Guerreiro | " + super.toString() + " | Força: " + forca;
    }
 }

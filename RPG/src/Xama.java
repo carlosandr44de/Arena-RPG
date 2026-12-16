@@ -8,29 +8,28 @@ public class Xama extends Personagem {
         this.espirito = espirito;
     }
 
+    public int getEspirito() {
+        return espirito;
+    }
+
     @Override
     public int calcularDano() {
+        System.out.println(getNome() + " invoca um espírito ancestral!");
         return getNivel() * 2 + espirito * 3;
     }
 
     public void congelarInimigo(Personagem alvo) {
-
         if (alvo == null || alvo == this) {
             System.out.println("Alvo inválido!");
             return;
         }
 
         alvo.congelar();
-
-        System.out.println(alvo.getNome() + "Fica frio aí!");
+        System.out.println(alvo.getNome() + " fica frio aí!");
     }
 
     @Override
     public String toString() {
-
-        return "Xama | " + super.toString()
-                + " | Espírito: " + espirito;
+        return "Xamã | " + super.toString() + " | Espírito: " + espirito;
     }
-}
-
-
+} 

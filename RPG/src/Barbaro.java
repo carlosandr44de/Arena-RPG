@@ -17,18 +17,17 @@ public class Barbaro extends Personagem {
     @Override
     public int calcularDano() {
     int danoBase = getNivel() * 2 + furia * 3;
-      if (getVida() > (getVidaInicial() / 2)) {
-            System.out.println(getNome() + " ataca ferozmente!");
-         return danoBase;
+    // Dobra apenas quando a vida está abaixo da metade
+      if (getVida() * 2 < getVidaInicial()) {
+            System.out.println(getNome() + " ataca com toda sua fúria! (Dano dobrado)");
+         return danoBase * 2;
       }
-      System.out.println(getNome() + " ataca com toda sua fúria! (Dano dobrado)");
-      return danoBase * 2;
+      System.out.println(getNome() + " ataca ferozmente!");
+      return danoBase;
    }
 
    @Override
    public String toString() { 
-      return "Bárbaro | " + 
-      super.toString() +
-      " | Fúria: " + furia;
+      return "Bárbaro | " + super.toString() + " | Fúria: " + furia;
    }
 }

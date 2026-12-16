@@ -3,7 +3,14 @@ public class Arena {
     // Atributos
     // O vetor "lugares" guarda os personagens
     private Personagem[] lugares = new Personagem[10];
-    private int DanoTotal = 0;
+    private int totalDano = 0;
+
+    // Variáveis de derrotados
+    private int derrotadosGuerreiro = 0;
+    private int derrotadosMago = 0;
+    private int derrotadosArqueiro = 0;
+    private int derrotadosBarbaro = 0;
+    private int derrotadosXama = 0;
 
     // Métodos
     // Lê o nome dos personagens em cada índice
@@ -19,21 +26,23 @@ public class Arena {
     }
 
     public Personagem getPersonagem(int posicao) {
-    return lugares[posicao];
-}
+        if(posicao < 0 || posicao >= lugares.length) {
+            return null;
+        }
+        return lugares[posicao];
+    }
 
-    // Criação de personagem
+    // Cadastro de dados do personagem
     public void cadastrar(Personagem personagem) {
-
         if (buscar(personagem.getNome()) != -1) {
-            System.out.println("Personagem já cadastrado!");
+            System.out.println("Personagem já cadastrado na arena.");
             return;
         }
 
         for (int i = 0; i < lugares.length; i++) {
             if (lugares[i] == null) {
                 lugares[i] = personagem;
-                System.out.println("Personagem cadastrado!");
+                System.out.println("Personagem cadastrado no lugar " + (i + 1) + ".");
                 return;
             }
         }
@@ -42,16 +51,20 @@ public class Arena {
 
     // Faz uma impressão do vetor "lugares[]"
     public void listar() {
-        //for (int i = 0; i < lugares.length; i++) {
-        for (Personagem p : lugares) {
-            if (p != null) {
-                System.out.println(p);
+        boolean vazio = true;
+        for (int i = 0; i < lugares.length; i++) {
+            if(lugares[i] != null) {
+                vazio = false;
+                Personagem p = lugares[i];
+                System.out.println("Lugar " + (i + 1) + " | " + p);
             }
+        }
+        if (vazio) {
+            System.out.println("Nenhum personagem na arena.");
         }
     }
 
     public void congelar(String nomeXama, String nomeAlvo) {
-
         int posXama = buscar(nomeXama);
         int posAlvo = buscar(nomeAlvo);
 
@@ -67,15 +80,14 @@ public class Arena {
             System.out.println("Somente o Xamã pode usar essa habilidade!");
             return;
         }
-
         ((Xama) atacante).congelarInimigo(alvo);
     }
 
-    // Sistema de ataque (dano, vida)
-    public void atacar(String atacante, String alvo) {
+    // Sistema de ataque
+    public void atacar(String nomeAtacante, String nomeAlvo) {
         // Utiliza o método "buscar"
-        int indiceAlvo = buscar(alvo);
-        int indiceAtacante = buscar(atacante);
+        int indiceAtacante = buscar(nomeAtacante);
+        int indiceAlvo = buscar(nomeAlvo);
 
         if (indiceAlvo == -1 || indiceAtacante == -1) {
             System.out.println("Personagem não encontrado.");
@@ -91,45 +103,73 @@ public class Arena {
         Personagem pAtacante = lugares[indiceAtacante];
         Personagem pAlvo = lugares[indiceAlvo];
 
-        if (pAtacante.getVida() <= 0) {
-            System.out.println("Derrota do atacante!");
-            return;
-        }
-
-        if (pAlvo.getVida() <= 0) {
-            System.out.println("Alvo derrotado!");
-            return;
-        }
-
         // Verifica se o atacante está congelado
-        if (pAtacante.isCongelado()) {
-            System.out.println(pAtacante.getNome() + 
-                            " está congelado e perdeu seu turno!");
+        if(pAtacante.isCongelado()) {
+            System.out.println(pAtacante.getNome() + " está congelado e perdeu seu turno.");
             pAtacante.descongelar();
             return;
         }
 
+        // Sistema de dano
+        int danoBruto = pAtacante.calcularDano();
+        int danoFinal = danoBruto - pAlvo.getDefesa();
+        if (danoFinal < 1) {
+            danoFinal = 1;
+        }
+
         // Sistema de vida
         int vidaAntes = pAlvo.getVida();
-        int dano = pAtacante.calcularDano();
-
-        pAlvo.receberDano(dano);
+        pAlvo.receberDano(danoFinal);
         int vidaDepois = pAlvo.getVida();
 
         int danoReal = vidaAntes - vidaDepois;
+        totalDano += danoReal;
 
-        DanoTotal += danoReal;
+        // Print das informações pós-turno
+        System.out.println(
+            pAtacante.getNome() + " causou " + danoBruto + " - " + pAlvo.getDefesa() + 
+        " = " + danoFinal + " de dano em " + pAlvo.getNome() +
+        ". Vida de " + pAlvo.getNome() + ": " + vidaDepois);
+            
+        // Contabilizador de derrotas de cada classe
+        if (pAlvo.getVida() <= 0) {
+            if (pAlvo instanceof Guerreiro) {
+                derrotadosGuerreiro++;
+            } else if (pAlvo instanceof Mago) {
+                derrotadosMago++;
+            } else if (pAlvo instanceof Arqueiro) {
+                derrotadosArqueiro++;
+            } else if (pAlvo instanceof Barbaro) {
+                derrotadosBarbaro++;
+            } else if (pAlvo instanceof Xama) {
+                derrotadosXama++;
+            }
 
-        System.out.println(pAtacante.getNome() + " ataca " + pAlvo.getNome());
-        System.out.println("Esse ataque custou " + danoReal + " de vida!!");
-        System.out.println("O inimigo chora sua derrota em sangue.");
+            lugares[indiceAlvo] = null;
+            System.out.println(pAlvo.getNome() + " foi derrotado(a) e saiu da arena.");
+        }
     }
 
-    // Impressão de informações
+    // Relatório (parte dentro de Arena.java)
     public void relatorio() {
+        int naArena = 0;
+        int livres = 0;
 
-        System.out.println("\n===== RELATÓRIO DA ARENA =====");
-        System.out.println("Dano total causado: " + DanoTotal);
-        System.out.println("==============================");
+        for(int i = 0; i < lugares.length; i++) {
+            if (lugares[i] != null) {
+                naArena++;
+            } else {
+                livres++;
+            }
+        }
+        System.out.println("\n=== Relatório da batalha ===" +
+        "\nTotal de dano causado: " + totalDano + 
+        "\nnGuerreiros derrotados: " + derrotadosGuerreiro + 
+        "\nMagos derrotados: " + derrotadosMago + 
+        "\nArqueiros derrotados: " + derrotadosArqueiro +
+        "\nBárbaros derrotados: " + derrotadosBarbaro +
+        "\nXamãs derrotados: " + derrotadosXama +
+        "\nPersonagens na arena: " + naArena +
+        "\nLugares livres: " + livres);
     }
 }

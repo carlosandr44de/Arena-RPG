@@ -51,19 +51,16 @@ public class Personagem {
     }
 
     // Aplica o dano descontando a defesa
-    public void receberDano(int dano) {
-        
-    int danoReal = dano - defesa;
-
+    // Recebe o dano final já calculado 
+    public void receberDano(int danoFinal) {
         // Impede o valor do dano ser negativo
-        if (danoReal < 0) {
-        danoReal = 0;
+        if (danoFinal < 0) {
+        danoFinal = 0;
         }
-        vida -= danoReal;
-
+        this.vida -= danoFinal;
         // Impede o valor da vida ser negativa
-        if (vida < 0) { 
-            vida = 0;
+        if (this.vida < 0) { 
+            this.vida = 0;
         }
     }
 
@@ -72,6 +69,7 @@ public class Personagem {
          return "Nome: " + nome +
                " | Nível " + nivel +
                " | Vida: " + vida + "/" + vidaInicial +
-               " | Defesa: " + defesa;
+               " | Defesa: " + defesa +
+               (congelado ? " | [CONGELADO" : "");
     }
 }
