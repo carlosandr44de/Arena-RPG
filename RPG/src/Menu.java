@@ -10,8 +10,6 @@ public class Menu {
 
         int opcao;
 
-        System.out.println("Como posso lhe servir hoje, combatente?");
-
         do {
 
             System.out.println("\n===== ARENA RPG =====");
@@ -34,6 +32,7 @@ public class Menu {
                     System.out.println("1 - Guerreiro");
                     System.out.println("2 - Arqueiro");
                     System.out.println("3 - Bárbaro");
+                    System.out.println("4 - Xama");
 
                     int classe = entrada.nextInt();
                     entrada.nextLine();
@@ -70,9 +69,8 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Guerreiro("Gust", 5, 8);
+                            novo = new Guerreiro(nome, nivel, forca);
                             break;
-
 
                         // Arqueiro
                         case 2:
@@ -85,7 +83,7 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Arqueiro("Barbere", 9, 7);
+                            novo = new Arqueiro(nome, nivel, precisao);
                             break;
 
                         // Bárbaro
@@ -99,9 +97,20 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Barbaro("Jonick", 6, 10);
+                            novo = new Barbaro(nome, nivel, furia);
                             break;
 
+                            case 4: 
+                             System.out.print("Espírito (1 a 10): ");
+                            int espirito = entrada.nextInt();
+
+                            if (espirito < 1 || espirito > 10) {
+                                System.out.println("Atributo inválido.");
+                                break;
+                            }
+
+                            novo = new Barbaro(nome, nivel, espirito);
+                            break;
                         default:
 
                             System.out.println("Classe inválida.");
