@@ -9,3 +9,4 @@ Integrantes:
 - Ester (Classe Arena, Classe Guerreiro, Menu)
 - Jeferson (Classe Xama, construção do atributo congelar, relatório de batalha)
 - Allan (Classe Arqueiro)
+- Pablo (Classe Mago)
