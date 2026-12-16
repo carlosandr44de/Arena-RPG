@@ -3,9 +3,9 @@ public class Arqueiro extends Personagem {
     // Atributo próprio do arqueiro
     private int precisao;
 
-    // Vida inicial (50 + nivel * 10) e defesa (6) são fixas da classe Arqueiro 
+    // Vida inicial (50 + nivel * 10) e defesa (5) são fixas da classe Arqueiro 
     public Arqueiro(String nome, int nivel, int precisao) {
-        super(nome, nivel, 50 + nivel * 10, 6);
+        super(nome, nivel, 50 + nivel * 10, 5);
         this.precisao = precisao;
     }
 

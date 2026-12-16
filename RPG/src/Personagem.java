@@ -49,13 +49,18 @@ public class Personagem {
     public int calcularDano() {
         return 0;
     }
-
-    // Aplica o dano descontando a defesa
-    // Recebe o dano final já calculado 
+    
     public void receberDano(int danoFinal) {
+        receberDano(danoFinal, 0);
+    }
+    // Aplica o dano descontando a defesa ou a penetrando
+    // Recebe o dano final já calculado 
+    public void receberDano(int danoBruto, int penetracaoDefesa) {
+        int defesaEfetiva = Math.max(0, this.defesa - penetracaoDefesa);
+        int danoFinal = danoBruto - defesaEfetiva;
         // Impede o valor do dano ser negativo
-        if (danoFinal < 0) {
-        danoFinal = 0;
+        if (danoFinal < 1) {
+        danoFinal = 1;
         }
         this.vida -= danoFinal;
         // Impede o valor da vida ser negativa
@@ -70,6 +75,6 @@ public class Personagem {
                " | Nível " + nivel +
                " | Vida: " + vida + "/" + vidaInicial +
                " | Defesa: " + defesa +
-               (congelado ? " | [CONGELADO" : "");
+               (congelado ? " | [CONGELADO]" : "");
     }
 }
