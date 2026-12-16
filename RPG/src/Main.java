@@ -54,7 +54,7 @@ public class Main {
 
                 if (nivel < 1 || nivel > 10) {
                     System.out.println("Impossível um ser com esse nível! Coloque um nível de 1 a 10.");
-                    return;
+                    break;
                 }
 
                 Personagem novo = null;
